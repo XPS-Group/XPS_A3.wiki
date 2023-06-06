@@ -185,3 +185,11 @@ _typeB = [
 	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}] 
 ]
 ```
+
+# Attributes
+
+XPS introduces a way to include attributes for preprocessing. 
+
+Attributes are ways to tell the preprocessor additional directions about what to do with a specific property or method. For example, perhaps you only want to delcare a method if certain conditions are met. Or you want to 
+
+*** more coming ***
