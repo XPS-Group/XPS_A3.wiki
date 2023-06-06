@@ -4,7 +4,7 @@ If you are new here, we recommend the following:
 
 * Interested in the drop-in features XPS can do for your Mission?
    - WIP
-* Want to use built in features (or extend them) for your own Mission or Mod?
+* Want to use built in [Type Definitions](https://github.com/XPS-Group/XPS_A3/wiki/Type-Definitions) (or extend them) for your own Mission or Mod?
    - WIP
 * Learning about how XPS is coded or interested in using HashmapObjects in your code?
    - Read up on XPS's [Type Definitions](https://github.com/XPS-Group/XPS_A3/wiki/Type-Definitions)
