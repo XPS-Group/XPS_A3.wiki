@@ -147,6 +147,41 @@ _typeB = [
 	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}]
 ]
 ```
-and calling `call ["Method"]` on typeB would result in `"Hello World!"
+and calling `call ["Method"]` on typeB would result in `"Hello World!'
 
-Note: If a property or method is declared private with the underscore character, the obfuscation will pass through to the child object and is fully supported.
+Note: If a property or method is declared private with the underscore character, the obfuscation will pass through to the child object and is fully supported when accessing base methods that access a private property. However, you **CANNOT** access a private method or property from the base class in a child method because you will not know ahead of time what that obfuscation will be. So anyone inheriting from your type will never be able to access it directly. (That is a good thing)
+
+Here is how it plays out:
+```
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+        ["_var", "Hello"],
+	["Method",{ _self get "_var"; }]
+]
+
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}] 
+]
+```
+After preprocessing,
+```
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+        ["84ec214a", "Hello"],
+	["Method",{ _self get "84ec214a"; }]
+]
+
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+        ["84ec214a", "Hello"],
+	["TestObjectA.Method",{ _self get "84ec214a"; }]
+	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}] 
+]
+```
