@@ -48,3 +48,14 @@ if (_continue) then {
 } else { "ERROR!!!" };
 ```
 As an added meaasure, when a type definition has a "@interfaces" property, it is checked after preprocessing to ensure it is valid and does not compile if it does not pass all Interface Checks.
+
+# Structure
+
+An Interface is defined as an Array of Key/Value pairs where the Key is the HashmapObject Key to check and the value is the standard BIS 'TYPES' (e.g. "STRING", "CODE", "NUMBER", "ARRAY", etc..)
+
+```
+[
+   ["PropertyA","NUMBER"],
+   ["MethodA", "CODE"]
+]
+```
