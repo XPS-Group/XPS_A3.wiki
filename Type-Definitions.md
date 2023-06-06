@@ -9,7 +9,7 @@ Type Definitions in XPS are:
 
 The structure of a Type Definition is an Array consisting of (at minimum) a list of Key/Value pairs.
 
-exmaple.sqf
+example.sqf
 ```
 [
   ["PropertyA","value"],
