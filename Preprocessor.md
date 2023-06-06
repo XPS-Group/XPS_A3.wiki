@@ -207,3 +207,15 @@ Supported Attributes in the preprocessor are:
 - `["VAILDATE_TYPE", value]` - see BIS command isEqualTypeType
 
 However, you can define any Attribute as long as it is in an array. The preprocessor will ignore custom attributes but, the first element MUST be a string. This is good if you want to run your own custom preprocesser (or extend this one).
+
+Example of using a Conditional Attribute to only declare a Method if a required version of Arma is true:
+```
+[
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+        ["Method", { hint "Hello" }],
+	["TestMethod",{ "Test"},[ ["CONDITIONAL",{ reqversion }] ]]
+]
+```
+After processing, the `TestMethod` would not be in the definition.
