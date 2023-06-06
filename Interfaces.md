@@ -12,15 +12,7 @@ Lets say you have a Type Definition - *circle.sqf*
    ["GetArea", { pi * sqr(_self get "Radius"); }]
 ]
 '''
-and a Type Definition - *sphere.sqf*
-'''
-[
-   ["#type", "Sphere"],
-   ["Color","ColorBlue"],
-   ["Radius", 1],
-   ["GetArea", {4 * pi * sqr(_self get "Radius"); }]
-]
-'''
+
 and you have a line of code in a function:
 ```
 _myCircle = createhashmapobject [TAG_typ_Circle]
@@ -28,9 +20,9 @@ _mycircle set ["Color","ColorRed"];
 _mycircle set ["Radius",5];
 _areaofcircle = _myCircle call ["GetArea"];
 ```
-If the type definition ever had it's method changed from "GetArea" to "CalcArea" or let's say, removed "Color" to an RGBA array for some reason, your function would be **broken** by that change. To counteract that, you would have to both check Color exists and GetArea exists and fail softly in several conditions.
+If the type definition ever had it's method changed from "GetArea" to "CalcArea" or let's say, someone set "Color" to an RGBA array for some reason, your function would be **broken** by those changes. To counteract that, you would have to both check Color exists and GetArea exists and fail softly in several conditions that you can't account for.
 
-An alternative is to use an Interface. Let's say, we have an Interface *IShape.sqf*
+An alternative is to use an Interface. Let's say, we have an Interface *IShape.sqf* that is defined as `TAG_ifc_IShape`
 ```
 [
    ["Color","STRING"],
@@ -39,15 +31,28 @@ An alternative is to use an Interface. Let's say, we have an Interface *IShape.s
 ```
 We can use the [XPS_fnc_checkInterface](https://xps-group.github.io/#SQFPackage:main.typeHandlers.XPS_fnc_checkInterface) function to check all those conditions at once:
 ```
-private _continue = [TAG_typ_Circle, TAG_ifc_IShape, false] call XPS_fnc_checkInterface;
+_myCircle = createhashmapobject [TAG_typ_Circle]
+_mycircle set ["Color",[1,1,1,1]];
+_mycircle set ["Radius",5];
+private _continue = [_myCircle, TAG_ifc_IShape, false] call XPS_fnc_checkInterface; // False param means do not allow them to have nil values
 if (_continue) then {
-   _myCircle = createhashmapobject [TAG_typ_Circle]
-   _mycircle set ["Color","ColorRed"];
-   _mycircle set ["Radius",5];
    _areaofcircle = _myCircle call ["GetArea"];
 } else { "ERROR!!!" };
 ```
-As an added meaasure, when a type definition has a "@interfaces" property, it is checked after preprocessing to ensure it is valid and does not compile if it does not pass all Interface Checks.
+The above would result in the Error condition. Because setting "Color" to an array is invalid.
+
+As an added meaasure, when a type definition has a "@interfaces" property, it is checked after preprocessing to ensure it is valid and does not compile if it does not pass all Interface Checks. This is helpful during development of the types themselves.
+
+So the following would fail to produce the type ad generate an error in the RPT file:
+'''
+[
+   ["#type", "Sphere"],
+   ["@interfaces",["TAG_ifc_IShape"]],
+   ["Radius", 1],
+   ["GetArea", {4 * pi * sqr(_self get "Radius"); }]
+]
+'''
+Because the "Color" property *does not exist*
 
 # Structure
 
