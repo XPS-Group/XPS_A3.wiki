@@ -53,6 +53,8 @@ As an added meaasure, when a type definition has a "@interfaces" property, it is
 
 An Interface is defined as an Array of Key/Value pairs where the Key is the HashmapObject Key to check and the value is the standard BIS 'TYPES' (e.g. "STRING", "CODE", "NUMBER", "ARRAY", etc..)
 
+Interfaces are usually identified by a capitalized letter I in front of the name. For example, IShape instead of just Shape.
+
 example.sqf
 ```
 [
@@ -61,3 +63,24 @@ example.sqf
 ]
 ```
 Note: The SQF *must* return an array. 
+
+# CfgTypeDefinitions.hpp
+
+XPS uses a base class called **Enhanced_XPS_Type_Definitions** to preprocess and build the final interface array.
+
+To declare your Interface in the mission, you must create an hpp file and declare it like so:
+
+CfgTypeDefinitions.hpp
+```
+class Enhanced_XPS_Type_Definitions {
+   class MyAddon {
+      class IName {
+         file = "x\...filepath....\fileNamesqf";
+         type = "ifc";
+      }
+   };
+};
+```
+This entry would be stored in a global variable `MyAddon_ifc_IName`
+
+No preprocessing occurs on an Interface. They are just simple, structured Arrays at the end of the day
