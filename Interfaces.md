@@ -53,9 +53,11 @@ As an added meaasure, when a type definition has a "@interfaces" property, it is
 
 An Interface is defined as an Array of Key/Value pairs where the Key is the HashmapObject Key to check and the value is the standard BIS 'TYPES' (e.g. "STRING", "CODE", "NUMBER", "ARRAY", etc..)
 
+example.sqf
 ```
 [
    ["PropertyA","NUMBER"],
    ["MethodA", "CODE"]
 ]
 ```
+Note: The SQF *must* return an array. 
