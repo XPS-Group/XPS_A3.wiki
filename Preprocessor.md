@@ -99,23 +99,23 @@ _typeB = [
 
 # Base Methods
 
-When the createhashmapobject command is invoked, any keys that exist in the child object will 'override' or rewrite Properties and Methods of the parent object if they are the same. This is very handy but sometimes, it might be useful to be able to extend the base method rather than overwrite it. 
+When the createhashmapobject command is invoked, any keys that exist in the child object will 'override' or rewrite Properties and Methods of the parent object if they are the same. This is very handy feature in OOP but sometimes, it might be useful to be able to extend the base method rather than completely overwrite it. 
 
-XPS introduces a dot-notation method key (and its code) for base classes directly into the child object for ease of access.
+XPS introduces a dot-notation method key (and its code) for base classes directly into the child object for ease of access. It works by Prefixing the Method with the base type name.
 
 For example:
 ```
 _typeA = [
 	["#str",compileFinal {"TestObjectA"}],
 	["#type","TestObjectA"],
-	["Method",{ hint "Hello"; }]
+	["Method",{ "Hello"; }]
 ]
 
 _typeB = [
 	["#str",compileFinal {"TestObjectB"}],
 	["#type","TestObjectB"],
 	["#base",_typeA],
-	["Method",{ _self call ["TestObjectA.Method"] + "  World!"]
+	["Method",{ "World!"}] // But I still want to access the base method!
 ]
 ```
 After preprocessing, TypeB would look like:
@@ -124,11 +124,29 @@ _typeB = [
 	["#str",compileFinal {"TestObjectB"}],
 	["#type","TestObjectB"],
 	["#base",_typeA],
-	["TestObjectA.Method",{ hint "Hello"; }],
-	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"]
+	["TestObjectA.Method",{ "Hello"}],
+	["Method",{ "World!"}]
 ]
 ```
-
+With that in mind, now we can go back rewrite the base typeB to call the base method
+```
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}]
+]
+```
+After preprocessing, TypeB would look like:
+```
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["TestObjectA.Method",{ "Hello"}],
+	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"}]
+]
+```
 and calling `call ["Method"]` on typeB would result in `"Hello World!"
 
 Note: If a property or method is declared private with the underscore character, the obfuscation will pass through to the child object and is fully supported.
