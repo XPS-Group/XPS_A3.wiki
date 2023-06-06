@@ -190,6 +190,20 @@ _typeB = [
 
 XPS introduces a way to include attributes for preprocessing. 
 
-Attributes are ways to tell the preprocessor additional directions about what to do with a specific property or method. For example, perhaps you only want to delcare a method if certain conditions are met. Or you want to 
+Attributes are ways to tell the preprocessor additional directions about what to do with a specific property or method. For example, perhaps you only want to delcare a method if certain conditions are met. Or you want to mark a Method or Property obsolete. You can use attributes.
 
-*** more coming ***
+You can classify an Attribute by making it the third element of the Key/Value Pair. These Attributes do not exist once the definition has been converted to a <HashmapObject>. The createHashmapObject command only cares about the first two elements and attributes will be discarded when instantiation occurs.
+
+	```code
+	["Key", "Value", [<Array> of Attribute Arrays] ]
+        ```
+Supported Attributes in the preprocessor are:
+
+- `["OBSOLETE"]`
+- `["CONDITIONAL",{code}]` - must return a boolean
+- `["VAILDATE_ALL", value]` - see BIS command isEqualTypeAll
+- `["VAILDATE_ANY", value]` - see BIS command isEqualTypeAny
+- `["VAILDATE_PARAMS", value]` - see BIS command isEqualTypeParams
+- `["VAILDATE_TYPE", value]` - see BIS command isEqualTypeType
+
+However, you can define any Attribute as long as it is in an array. The preprocessor will ignore custom attributes but, the first element MUST be a string. This is good if you want to run your own custom preprocesser (or extend this one).
