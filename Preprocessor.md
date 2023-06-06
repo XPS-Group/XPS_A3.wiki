@@ -1,22 +1,49 @@
 XPS core framework has a preprocessor to facilitate some common OOP techniques that are typically carried out at 'compile time'.
 
-# Preprocessor Symbols and Keywords
+# Symbols and Keywords
 
 BIS reserves the "#" symbol in key strings for it's [createHashMapObject](https://community.bistudio.com/wiki/createHashMapObject) command.
 
 Therefore, XPS introduces the following symbols and keywords for string keys:
 
-## @
+## _  (underscore)
+
+It should be known that if a variable is preceded with an underscore, it is reserved as private. Since HashmapObjects in Arma 3 do not support access modifiers on Properties or Methods, XPS has introduced an obfuscator to prevent unwanted or unintentional calls to a private property or method.
+
+The preprocessor looks for any property or methods with an underscore as the first character and converts it to a Unique ID at 'compile time'. This means it could change every time it is preprocessed (e.g. preStart, preInit, etc..)
+
+For example:
+```
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+	["_myVar",10],
+        ["_method", { sqr(_self get "_myVar") }], 
+        ["MainMethod", { _self call ["_method"] }]
+]
+```
+After preprocessing, would look something like:
+```
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+	["7ef241bc",10],
+        ["a5dd21c8", { sqr(_self get "7ef241bc") }], 
+        ["MainMethod", { _self call ["a5dd21c8"] }]
+]
+```
+And any attempt to call "_method" or access "_myVar" from an external function/method would not be possible.
+
+## @  (at)
 
 The "@" symbol is used in a variety of ways not just in programming languages but, also in written languages to denote *many* things.
 
 Because of this vagueness, XPS has chosen to use this symbol to act as an '[append](https://community.bistudio.com/wiki/append)' symbol.
 
-Any Type that inherits from a parent with a key starting with this symbol, will have it's values appended to the parent values.
+Any Type that inherits from a parent with a key starting with this symbol and a value of type Array, will have it's values appended to the parent values.
 
 For example:
 ```
-
 _typeA = [
 	["#str",compileFinal {"TestObjectA"}],
 	["#type","TestObjectA"],
@@ -39,3 +66,69 @@ _typeB = [
 	["@ArrayTest",[1,2,3,4,5,1]]
 ]
 ```
+
+## @interfaces
+
+Same as @ symbol with one caveat. To ensure multiple copies of the same interface are not processed into a single type definition, the keyword @interfaces does an insert with the "onlyUnique" parameter set as true. 
+
+So:
+```
+
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+	["@interfaces",["IObject","IShape"]]
+]
+
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["@interfaces",["IObject","IDummy"]
+]
+```
+After preprocessing, TypeB would look like:
+```
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["@interfaces",["IObject","IShape","IDummy"]
+]
+```
+
+# Base Methods
+
+When the createhashmapobject command is invoked, any keys that exist in the child object will 'override' or rewrite Properties and Methods of the parent object if they are the same. This is very handy but sometimes, it might be useful to be able to extend the base method rather than overwrite it. 
+
+XPS introduces a dot-notation method key (and its code) for base classes directly into the child object for ease of access.
+
+For example:
+```
+_typeA = [
+	["#str",compileFinal {"TestObjectA"}],
+	["#type","TestObjectA"],
+	["Method",{ hint "Hello"; }]
+]
+
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["Method",{ _self call ["TestObjectA.Method"] + "  World!"]
+]
+```
+After preprocessing, TypeB would look like:
+```
+_typeB = [
+	["#str",compileFinal {"TestObjectB"}],
+	["#type","TestObjectB"],
+	["#base",_typeA],
+	["TestObjectA.Method",{ hint "Hello"; }],
+	["Method",{ _self call ["TestObjectA.MethodA"] + "  World!"]
+]
+```
+
+and calling `call ["Method"]` on typeB would result in `"Hello World!"
+
+Note: If a property or method is declared private with the underscore character, the obfuscation will pass through to the child object and is fully supported.
