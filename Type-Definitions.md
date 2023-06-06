@@ -5,7 +5,7 @@ Type Definitions in XPS are:
 * preproccessed and initialized in a CfgTypeDefinition.hpp file (like a function)
 * stored in a global variable (like a function)
 
-## Structure
+# Structure
 
 The structure of a Type Definition is an Array consisting of (at minimum) a list of Key/Value pairs.
 
@@ -20,7 +20,7 @@ Note: The SQF *must* return an array.
 
 In XPS, there is a third element which can be used to provide attributes to the preprocessor See Advanced
 
-## CfgTypeDefinitions.hpp
+# CfgTypeDefinitions.hpp
 
 XPS uses a base class called **Enhanced_XPS_Type_Definitions** to preprocess and build the final type array.
 
