@@ -45,4 +45,4 @@ Properties:
   * file - the filepath to the sqf file containing the Type Definition
   * type - either "typ" or "ifc" for Type Defintion or Interface.
   * preprocess - 0 or 1 - A 0 skips any preprocessing where as 1 enables it
-  * allowNils - 0 or 1 - when the array is being built, the last thing it does is an Interface Check. If a key/value pair has a nil value, the interface check cannot determine if the value type. Therefore, it would fail. Use a 1 to bypass nil values.
+  * allowNils - 0 or 1 - when the array is being built, the last thing it does is an [Interface] Check. If a key/value pair matching the Interface has a nil value, the interface check cannot determine the value type. Therefore, it would fail. Use a 1 to bypass if you define nil values on any Properties.
