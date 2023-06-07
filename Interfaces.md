@@ -44,14 +44,14 @@ The above would result in the Error condition. Because setting "Color" to an arr
 As an added meaasure, when a type definition has a "@interfaces" property, it is checked after preprocessing to ensure it is valid and does not compile if it does not pass all Interface Checks. This is helpful during development of the types themselves.
 
 So the following would fail to produce the type ad generate an error in the RPT file:
-'''
+```
 [
    ["#type", "Sphere"],
    ["@interfaces",["TAG_ifc_IShape"]],
    ["Radius", 1],
    ["GetArea", {4 * pi * sqr(_self get "Radius"); }]
 ]
-'''
+```
 Because the "Color" property *does not exist*
 
 # Structure
