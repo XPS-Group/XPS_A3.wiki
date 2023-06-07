@@ -4,14 +4,14 @@ Interfaces are a contract to ensure that a Type Definition meets a standard when
 
 For Example:
 Lets say you have a Type Definition - *circle.sqf*
-'''
+```
 [
    ["#type", "Circle"],
    ["Color","ColorGreen"],
    ["Radius", 1],
    ["GetArea", { pi * sqr(_self get "Radius"); }]
 ]
-'''
+```
 
 and you have a line of code in a function:
 ```
