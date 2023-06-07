@@ -34,7 +34,7 @@ We can use the [XPS_fnc_checkInterface](https://xps-group.github.io/#SQFPackage:
 _myCircle = createhashmapobject [TAG_typ_Circle]
 _mycircle set ["Color",[1,1,1,1]];
 _mycircle set ["Radius",5];
-private _continue = [_myCircle, TAG_ifc_IShape, false] call XPS_fnc_checkInterface; // False param means do not allow them to have nil values
+private _continue = [_myCircle, TAG_ifc_IShape] call XPS_fnc_checkInterface;
 if (_continue) then {
    _areaofcircle = _myCircle call ["GetArea"];
 } else { "ERROR!!!" };
